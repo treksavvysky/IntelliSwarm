@@ -1,0 +1,254 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Comprehensive API",
+    "description": "API for posting messages, retrieving messages, and deploying Python functions.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://plannedintent.com"
+    }
+  ],
+  "paths": {
+    "/manage_endpoints/add_route/": {
+      "post": {
+        "description": "creates a new endpoint route for a Python function",
+        "operationId": "postNewRoute",
+        "requestBody": {
+          "description": "A new API endpont route along with its Python function including the package it belongs to, a description of the python, required dependencies to install, and input and output variables",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "package_name": {
+                    "type": "string",
+                    "description": "The name of the package the module_name belongs"
+                    },
+	                "module_name": {
+                    "type": "string",
+                    "description": "The name of the package module that the Python function and endpoint route is added to"
+                    },
+                  "endpoint": {
+                    "type": "string",
+                    "description": "The name of the new API endpoint route"
+                    },
+                  "method": {
+                    "type": "string",
+                    "description": "One of the common HTTP methods like POST, GET, PUT, DELETE, etc.."
+                    },
+                  "function_name": {
+                    "type": "string",
+                    "description": "The name of the Python function"
+                    },
+                  "kwargs": {
+                    "type": "string",
+                    "description": "input arguments for the function. Only provide a list of the variable names"
+                      },
+                  "function_description": {
+                    "type": "string",
+                    "description": "a technical description of the python function"
+                    },
+                  "function_code": {
+                    "type": "string",
+                    "description": "the Python code that the function executes"
+                    },
+                  "JSON_return":  {
+                    "type": "string",
+                    "description": "The output variables to be to returned after calling the API endpoint. It must be in JSON format."
+                    },
+	              "import_dependencies": {
+                    "type": "string",
+                    "description": "a snippet of python code to import required dependencies. each import line must be separated by a \n"
+                    }
+                },
+                "required": [
+                  "package_name", "module_name", "endpoint","method", "function_name", "shell", "kwargs", "function_description", "function_code", "JSON_return", "import_dependencies"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The results of the deployment of the new endpoint route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "string",
+                      "example": "Dynamic route added successfully"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+      },
+    "/package_inspector/get-package-info": {
+      "get": {
+        "description": "Provides a detailed report of all of packages and modules included with the main app. It does not include built-in python modules nor those installed by pip install.",
+        "operationId": "getPackageInfo",
+        "requestBody": {
+          "description": "A new API endpont route along with its Python function including the package it belongs to, a description of the python, required dependencies to install, and input and output variables",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root_package_name": {
+                    "type": "string",
+                    "description": "The name of the root package. It is always app."
+                    }
+                },
+                "required": [
+                  "root_package_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A JSON dictionary containing information about all of the packages and the modules contained within.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "string",
+                      "example": "{"package_info":{"app.package1": {"description": "a description of package1", "module1": {"description": "a description of module1}}}}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }  
+    },
+  },
+  "components": {
+    "schemas": {}
+  }
+}
+
+
+
+openapi: 3.1.0
+info:
+  title: Comprehensive API
+  description: API for posting messages, retrieving messages, and deploying Python functions.
+  version: v1.0.0
+servers:
+  - url: https://plannedintent.com
+paths:
+  /manage_endpoints/add_route/:
+    post:
+      description: creates a new endpoint route for a Python function
+      operationId: postNewRoute
+      requestBody:
+        description: A new API endpont route along with its Python function including the package it belongs to, a description
+          of the python, required dependencies to install, and input and output variables
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                package_name:
+                  type: string
+                  description: The name of the package the module_name belongs
+                module_name:
+                  type: string
+                  description: The name of the package module that the Python function and endpoint route is added to
+                endpoint:
+                  type: string
+                  description: The name of the new API endpoint route
+                method:
+                  type: string
+                  description: One of the common HTTP methods like POST, GET, PUT, DELETE, etc..
+                function_name:
+                  type: string
+                  description: The name of the Python function
+                kwargs:
+                  type: string
+                  description: input arguments for the function. Only provide a list of the variable names
+                function_description:
+                  type: string
+                  description: a technical description of the python function
+                function_code:
+                  type: string
+                  description: the Python code that the function executes
+                JSON_return:
+                  type: string
+                  description: The output variables to be to returned after calling the API endpoint. It must be in JSON format.
+                import_dependencies:
+                  type: string
+                  description: |
+                    a snippet of python code to import required dependencies. each import line must be separated by a 
+              required:
+                - package_name
+                - module_name
+                - endpoint
+                - method
+                - function_name
+                - shell
+                - kwargs
+                - function_description
+                - function_code
+                - JSON_return
+                - import_dependencies
+      responses:
+        "200":
+          description: The results of the deployment of the new endpoint route
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  output:
+                    type: string
+                    example: Dynamic route added successfully
+      deprecated: false
+/package_inspector/get-package-info:
+    get:
+      description: Provides a list of custom packages and the module within. Python built-in modules and those installed with pip are not listed.
+      operationId: getPackageInfo
+      requestBody:
+        description: The root package name. It is always 'app'.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                root_package_name:
+                  type: string
+                  description: The root package is always called 'app'.
+              required:
+                - root_package_name
+      responses:
+        "200":
+          description: The full detailed report containing the description of each package and each module contained within.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  output:
+                    type: string
+                    example: "Package1: description, Module1: description"
+      deprecated: false
+components:
+  schemas: {}

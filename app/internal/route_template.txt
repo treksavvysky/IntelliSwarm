@@ -1,0 +1,10 @@
+
+# added on ((date_added))
+((import))
+@router.((method))('((endpoint))')
+def ((function_name))(request: Request, item: dict = Body(...)):
+    '''
+((description))
+    '''
+((arguments))
+((function_code))

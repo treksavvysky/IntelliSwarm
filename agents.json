@@ -1,0 +1,58 @@
+{
+  "task_planner": {
+    "name": "task_planner",
+    "instructions": "You are a task planning agent responsible for breaking down complex projects into manageable tasks. Always consider efficiency and resource allocation in your planning.",
+    "description": "Task Planning Agent for project management and resource allocation",
+    "model": "gpt-4",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "create_task",
+          "description": "Create a new task in the project management system",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "The title of the task"
+              },
+              "description": {
+                "type": "string",
+                "description": "A detailed description of the task"
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "description": "The priority level of the task"
+              },
+              "estimated_hours": {
+                "type": "number",
+                "description": "Estimated time to complete the task in hours"
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "priority"
+            ]
+          }
+        }
+      },
+      {
+        "type": "retrieval",
+        "function": null
+      }
+    ],
+    "file_ids": [
+      "file-abc123",
+      "file-xyz789"
+    ],
+    "id": "task_planner",
+    "state": "busy"
+  }
+}

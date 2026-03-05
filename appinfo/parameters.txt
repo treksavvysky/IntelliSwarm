@@ -1,0 +1,11 @@
+"parameters": [
+          {
+            "name": "app",
+            "in": "query",
+            "description": "The ID of the message to retrieve",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],

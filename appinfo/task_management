@@ -1,0 +1,101 @@
+openapi: 3.0.1
+info:
+  title: Comprehensive Dev Environment API
+  description: API for AI coding assistants and GPTs to write and deploy Python functions.
+  version: v1.0.0
+servers:
+  - url: https://plannedintent.com
+paths:
+  /task_manager/get_task_list:
+    get:
+      description: Retreive the master task list
+      operationId: GetTaskList
+      responses:
+        '200':
+          description: Returns a list of tasks
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    example: success
+      deprecated: false
+  /task_manager/add_new_task:
+    post:
+      description: Adds a new task to the master task list
+      operationId: postNewTask
+      parameters:
+        - name: subject
+          in: query
+          description: The subject of the task
+          required: true
+          schema:
+            type: string
+        - name: description
+          in: query
+          description: A full description or summary of the task
+          required: true
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: The current status of the task such as pending, not started, in progress, completed, etc...
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Message retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  task_id:
+                    type: string
+                    example: feff6e0-5917-47b8-8030-9eb8d591b703
+                  result:
+                    type: string
+                    example: Task added successfully with ID 3feff6e0-5917-47b8-8030-9eb8d591b70
+      deprecated: false
+  /task_manager/tasks/{task_id}/status:
+    patch:
+      description: Updates the status for a task with a given UUID
+      operationId: UpdateTaskStatus
+      parameters:
+        - name: task_id
+          in: path
+          description: UUID (task_id) of the task to update
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: The updated status
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  description: The new status
+              required:
+                - status
+      responses:
+        '200':
+          description: Function deployed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Task status updated successfully
+      deprecated: false
+
+components:
+  schemas: {}

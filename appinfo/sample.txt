@@ -1,0 +1,165 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Comprehensive API",
+    "description": "API for posting messages, retrieving messages, and deploying Python functions.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://plannedintent.com"
+    }
+  ],
+  "paths": {
+    "/api/post_message": {
+      "post": {
+        "description": "Posts a message to the mailbox",
+        "operationId": "postMessage",
+        "requestBody": {
+          "description": "Message content to be posted",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Content of the message"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Message posted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "messageId": {
+                      "type": "string",
+                      "example": "12345"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/api/retrieve_message": {
+      "get": {
+        "description": "Retrieves messages from the mailbox",
+        "operationId": "retrieveMessage",
+        "parameters": [
+          {
+            "name": "messageId",
+            "in": "query",
+            "description": "The ID of the message to retrieve",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Message retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Hello, world!"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/deploy": {
+      "post": {
+        "description": "Deploys a Python function",
+        "operationId": "deployFunction",
+        "requestBody": {
+          "description": "Details of the Python function to deploy",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "function_name": {
+                    "type": "string",
+                    "description": "The name of the function"
+                  },
+                  "function_code": {
+                    "type": "string",
+                    "description": "The code of the function"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "A description of the function"
+                  }
+                },
+                "required": [
+                  "function_name",
+                  "function_code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Function deployed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "deploymentId": {
+                      "type": "string",
+                      "example": "deploy123"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "components": {
+    "schemas": {}
+  }
+}

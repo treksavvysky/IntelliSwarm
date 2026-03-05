@@ -1,0 +1,17 @@
+'''
+((description))
+'''
+from fastapi import APIRouter, Request, Body
+from app.dependencies import *
+from app.utils import file_operations
+
+((data))
+
+router = APIRouter(
+    prefix="/((endpoint))",
+    tags=["((endpoint))"]
+)
+
+@router.get("/")
+def testing():
+    return  'Test OK'

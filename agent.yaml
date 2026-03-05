@@ -1,0 +1,11 @@
+- id: asst_7TKdoNj9c9xKehKdk9cXHjI3
+  instructions: You are a helpful assistant.
+  name: My Assistant
+  tools:
+  - code_interpreter
+- id: asst_Jm60rETHddB8b5zjfHk3Ofie
+  instructions: You are a task planning agent responsible for breaking down complex
+    projects into manageable tasks. Always consider efficiency and resource allocation
+    in your planning.
+  name: Task_Planner
+  tools: []

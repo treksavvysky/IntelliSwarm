@@ -1,0 +1,11 @@
+fastapi
+pydantic
+uvicorn
+python-multipart
+pytest
+pyyaml
+python-dotenv
+docutils>=0.20.1
+Jinja2
+openai
+requests

@@ -1,0 +1,22 @@
+def import_all_packages(package_name, package_names=None):
+    if package_names is None:
+        package_names = []
+
+    package = importlib.import_module(package_name)
+    globals_to_update = globals()
+
+    for loader, module_name, is_pkg in pkgutil.walk_packages(package.__path__):
+        full_module_name = f"{package_name}.{module_name}"
+        if is_pkg:
+            import_all_packages(full_module_name, package_names)
+            package_names.append(full_module_name)
+        else:
+            module = importlib.import_module(full_module_name)
+            globals_to_update[module_name] = module
+            print(f"Imported {module_name} directly into the current namespace")
+
+    return package_names
+
+top_level_package = "app"
+package_names = import_all_packages(top_level_package)
+print("Package names:", package_names)

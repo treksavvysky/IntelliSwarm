@@ -1,0 +1,28 @@
+# OpenDevin isolation
+OpenDevin-main/
+opendevin/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Data and logs
+*.log
+agent_logs/
+tasks.json
+personal_tasks.json
+data.txt
+missingwallet.txt
+task_summary_22MAR.txt
+
+# Generated info
+appinfo/function_mappings.json
